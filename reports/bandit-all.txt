@@ -1,0 +1,70 @@
+Run started:2026-12-01 19:56:02.299999
+
+Test results:
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'super-secret-hardcoded-key-12345'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b105_hardcoded_password_string.html
+   Location: ./app\main.py:13:13
+12	# B105: hardcoded credentials
+13	SECRET_KEY = "super-secret-hardcoded-key-12345"
+14	DATABASE_URL = "postgresql://admin:admin123@localhost/db"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html
+   Location: ./app\main.py:24:4
+23	    # B101: assert в production-коде
+24	    assert os.environ.get("ENV") != "prod", "Must not run in prod"
+25	    return {"message": "Hello, SAST demo"}
+
+--------------------------------------------------
+>> Issue: [B306:blacklist] Use of insecure and deprecated function (mktemp).
+   Severity: Medium   Confidence: High
+   CWE: CWE-377 (https://cwe.mitre.org/data/definitions/377.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/blacklists/blacklist_calls.html#b306-mktemp-q
+   Location: ./app\main.py:36:10
+35	    # B108: небезопасный mktemp
+36	    tmp = tempfile.mktemp()
+37	    with open(tmp, "w") as f:
+
+--------------------------------------------------
+>> Issue: [B501:request_with_no_cert_validation] Call to requests with verify=False disabling SSL certificate checks, security issue.
+   Severity: High   Confidence: High
+   CWE: CWE-295 (https://cwe.mitre.org/data/definitions/295.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/plugins/b501_request_with_no_cert_validation.html
+   Location: ./app\main.py:50:8
+49	    # B501: SSL verification disabled
+50	    r = requests.get("https://example.com", verify=False, timeout=5)
+51	    return {"status": r.status_code}
+
+--------------------------------------------------
+>> Issue: [B307:blacklist] Use of possibly insecure function - consider using safer ast.literal_eval.
+   Severity: Medium   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.8.6/blacklists/blacklist_calls.html#b307-eval
+   Location: ./app\utils.py:3:11
+2	    # B307: eval — намеренно для демонстрации Задания 3
+3	    return eval(expr)
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 33
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 2
+		Medium: 2
+		High: 1
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 1
+		High: 4
+Files skipped (0):

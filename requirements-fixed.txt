@@ -1,0 +1,4 @@
+fastapi>=0.115.0
+starlette>=0.41.0
+requests>=2.32.0
+python-multipart>=0.0.18

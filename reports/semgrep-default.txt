@@ -1,0 +1,54 @@
+[00.10][WARNING](x509.decoding): negative serial number ee2b 3deb d421 de14  a862 ac04 f3dd c401  
+[00.11][WARNING](ca-certs): Ignored 2 trust anchors.
+[00.12][WARNING](x509.decoding): negative serial number ee2b 3deb d421 de14  a862 ac04 f3dd c401  
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 3 files tracked by git with 1074 Code rules:
+                                                                                                                        
+  Language      Rules   Files          Origin      Rules                                                                
+ ─────────────────────────────        ───────────────────                                                               
+  python          243       3          Community    1074                                                                
+  <multilang>      47       3                                                                                           
+                                                                                                                        
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 2 (2 blocking)
+ • Rules run: 290
+ • Targets scanned: 3
+ • Parsed lines: ~100.0%
+ • Scan was limited to files tracked by git
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+Ran 290 rules on 3 files: 2 findings.
+
+A new version of Semgrep is available. See https://semgrep.dev/docs/upgrading
+                   
+                   
+┌─────────────────┐
+│ 2 Code Findings │
+└─────────────────┘
+               
+    app\main.py
+   ❯❯❱ python.requests.security.disabled-cert-validation.disabled-cert-validation
+          Certificate verification has been explicitly disabled. This permits insecure connections to insecure
+          servers. Re-enable certification validation.                                                        
+          Details: https://sg.run/AlYp                                                                        
+                                                                                                              
+           ▶▶┆ Autofix ▶ requests.get("https://example.com", verify=True, timeout=5)
+           50┆ r = requests.get("https://example.com", verify=False, timeout=5)
+                
+    app\utils.py
+    ❯❱ python.lang.security.audit.eval-detected.eval-detected
+          Detected the use of eval(). eval() can be dangerous if used to evaluate dynamic content. If this 
+          content can be input from outside the program, this may be a code injection vulnerability. Ensure
+          evaluated content is not definable by external sources.                                          
+          Details: https://sg.run/ZvrD                                                                     
+                                                                                                           
+            3┆ return eval(expr)
+
